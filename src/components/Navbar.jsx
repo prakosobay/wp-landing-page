@@ -45,9 +45,16 @@ export default function Navbar() {
         <a
           href="#beranda"
           onClick={close}
-          className="flex min-h-[44px] items-center font-serif text-[1.4rem] font-medium tracking-[-0.01em] text-ink"
+          aria-label={`${product.name} - beranda`}
+          className="flex min-h-[44px] items-center"
         >
-          {product.name}
+          <img
+            src={`${import.meta.env.BASE_URL}logo-teman-wedding.png`}
+            alt={product.name}
+            width="365"
+            height="192"
+            className="h-12 w-auto sm:h-14"
+          />
         </a>
 
         <nav aria-label="Navigasi utama" className="hidden lg:block">

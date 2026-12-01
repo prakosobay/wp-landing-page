@@ -41,6 +41,9 @@ function DetailCard({ className = '' }) {
   )
 }
 
+/** Ukuran teks keterangan gambar di hero (dipakai bersama agar seragam). */
+const captionClass = 'text-base leading-relaxed text-muted sm:text-lg'
+
 function StationeryScene() {
   return (
     <figure className="grain">
@@ -55,7 +58,7 @@ function StationeryScene() {
           <DetailCard className="ml-auto w-[80%] max-w-[17rem] md:mt-4 md:w-full" />
         </div>
 
-        <figcaption className="mx-auto mt-10 max-w-5xl text-[13px] text-muted">
+        <figcaption className={`mx-auto mt-10 max-w-5xl ${captionClass}`}>
           Ilustrasi disusun dari data contoh di dalam template: pasangan {sample.couple[0]} &amp;{' '}
           {sample.couple[1]}, {sample.date}, {sample.city}.
         </figcaption>
@@ -64,8 +67,12 @@ function StationeryScene() {
   )
 }
 
-/** Gambar dashboard yang tampil di layar monitor dan iPad. */
-const dashboardSrc = `${import.meta.env.BASE_URL}dashboard-anggaran.webp`
+/**
+ * Gambar dashboard di layar monitor dan iPad: SVG vektor (tajam di semua ukuran),
+ * dibuat oleh scripts/make-dashboard-art.mjs.
+ */
+const monitorSrc = `${import.meta.env.BASE_URL}dashboard-monitor.svg`
+const ipadSrc = `${import.meta.env.BASE_URL}dashboard-ipad.svg`
 const dashboardAlt =
   'Dashboard Anggaran Teman Wedding di Google Sheets: grafik anggaran vs realisasi per kategori, status pembayaran, linimasa, dan progres berkas'
 
@@ -74,18 +81,18 @@ function DeviceMockup() {
   const bezel = 'bg-[#1c2b26]'
   return (
     <figure className="w-full max-w-[32rem]">
-      <div className="relative pb-12 pr-3 sm:pb-14 sm:pr-8">
+      <div className="relative pb-14 pr-3 sm:pb-16 sm:pr-8">
         {/* Monitor */}
         <div>
           <div className={`${bezel} rounded-[10px] p-[7px] shadow-paper sm:rounded-[14px] sm:p-[11px]`}>
             <img
-              src={dashboardSrc}
+              src={monitorSrc}
               alt={dashboardAlt}
-              width="1400"
-              height="905"
+              width="1280"
+              height="800"
               fetchPriority="high"
               decoding="async"
-              className="aspect-[16/10] w-full rounded-[3px] bg-paper object-cover object-left-top"
+              className="aspect-[16/10] w-full rounded-[3px] bg-paper"
             />
           </div>
           <div aria-hidden="true" className={`${bezel} mx-auto h-4 w-[16%] sm:h-6`} />
@@ -97,17 +104,17 @@ function DeviceMockup() {
           className={`${bezel} absolute bottom-0 right-0 w-[40%] rounded-[12px] p-[5px] shadow-paper sm:rounded-[18px] sm:p-[8px]`}
         >
           <img
-            src={dashboardSrc}
+            src={ipadSrc}
             alt=""
             aria-hidden="true"
-            width="1400"
-            height="905"
+            width="960"
+            height="720"
             decoding="async"
-            className="aspect-[4/3] w-full rounded-[6px] bg-paper object-cover object-left-top sm:rounded-[9px]"
+            className="aspect-[4/3] w-full rounded-[6px] bg-paper sm:rounded-[9px]"
           />
         </div>
       </div>
-      <figcaption className="text-[13px] text-muted">
+      <figcaption className={`mt-6 sm:mt-8 ${captionClass}`}>
         Contoh Dashboard Anggaran di dalam template, terbuka di monitor dan iPad.
       </figcaption>
     </figure>

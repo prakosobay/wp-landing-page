@@ -399,8 +399,8 @@ export const getFaq = () => {
 /* SEO (dipakai vite.config.js saat build)                             */
 /* ------------------------------------------------------------------ */
 export const seo = {
-  // ±50–60 karakter: kata kunci utama di depan, merek di belakang.
-  title: 'Template Wedding Planner Google Sheets | Teman Wedding',
+  // Judul tab browser & hasil pencarian: cukup nama merek.
+  title: 'Teman Wedding',
   // ±140–160 karakter: apa, untuk siapa, isi utama, harga.
   description: () =>
     `Template wedding planner di Google Sheets: anggaran, vendor, seserahan, tamu, linimasa, berkas nikah KUA, plus bonus planner lamaran dan deep talk. Mulai ${formatRupiah(Math.min(...plans.map(currentPrice)))}.`,
