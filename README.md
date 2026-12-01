@@ -149,7 +149,7 @@ Jika Anda mengganti nama repositori, tidak ada yang perlu diubah di kode.
 ```text
 product-landing-page/
 ├── .github/workflows/deploy.yml   # deploy GitHub Pages
-├── public/                        # favicon & apple-touch-icon (dari logo TW), dashboard-anggaran.webp, og-image.png
+├── public/                        # favicon & apple-touch-icon (dari logo TW), logo-teman-wedding.png, dashboard-monitor.svg & dashboard-ipad.svg (dibuat oleh scripts/make-dashboard-art.mjs), og-image.png
 ├── src/
 │   ├── components/
 │   │   ├── Navbar.jsx, Hero.jsx        # hero + komposisi flat-lay (amplop & kartu)
