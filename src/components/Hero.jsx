@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import Envelope from './Envelope.jsx'
 import FeatureCards from './FeatureCards.jsx'
-import { PromoUntil } from './Promo.jsx'
+import { PromoAudience } from './Promo.jsx'
 import {
   product,
   sample,
@@ -81,6 +81,7 @@ function DeviceMockup() {
   const bezel = 'bg-[#1c2b26]'
   return (
     <figure className="w-full max-w-[32rem]">
+      <p className="mb-4 font-serif text-[17px] font-medium leading-[1.03] tracking-[-0.025em]">Dashboard</p>
       <div className="relative pb-14 pr-3 sm:pb-16 sm:pr-8">
         {/* Monitor */}
         <div>
@@ -261,7 +262,7 @@ export default function Hero() {
               {isPromoActive() && (
                 <p className="eyebrow !text-[10px] text-forest">
                   {promo.label}
-                  <PromoUntil short />
+                  <PromoAudience short />
                 </p>
               )}
               <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 font-serif text-lg text-ink">

@@ -15,9 +15,13 @@
 export const promo = {
   active: true, // saklar utama: false = semua harga kembali normal
   label: 'Promo launching',
+  // Siapa yang berhak atas promo (menggantikan batas tanggal). Ditampilkan di pita promo,
+  // hero, kartu harga, pop-up, dan FAQ. `short` dipakai di ruang sempit.
+  audience: 'untuk kamu yang mau menikah di tahun 2027',
+  audienceShort: 'untuk yang menikah 2027',
   // Hari terakhir promo (WIB), format 'YYYY-MM-DD'. Setelah tanggal ini harga
   // otomatis kembali normal. null = promo aktif tanpa batas tanggal.
-  endsAt: '2026-12-31',
+  endsAt: null,
   // Pop-up ajakan beli: muncul setelah halaman dibuka selama delayMs.
   // oncePerSession: true = tidak muncul lagi di tab yang sama setelah pernah tampil.
   popup: { delayMs: 15000, oncePerSession: true },
@@ -31,16 +35,6 @@ export const isPromoActive = (now = new Date()) => {
   if (!promo.endsAt) return true
   return now <= promoEndDate()
 }
-
-export const promoEndLabel = (short = false) =>
-  promo.endsAt
-    ? new Date(`${promo.endsAt}T12:00:00+07:00`).toLocaleDateString('id-ID', {
-        timeZone: 'Asia/Jakarta',
-        day: 'numeric',
-        month: short ? 'short' : 'long',
-        ...(!short && { year: 'numeric' }),
-      })
-    : null
 
 export const formatRupiah = (n) => `Rp${n.toLocaleString('id-ID')}`
 
@@ -359,10 +353,9 @@ export const getFaq = () => {
   ]
 
   if (isPromoActive()) {
-    const end = promoEndLabel()
     items.push({
-      question: 'Sampai kapan harga promo berlaku?',
-      answer: `${end ? `Harga promo launching berlaku sampai ${end}.` : 'Harga promo launching berlaku untuk waktu terbatas.'} Setelah itu harga kembali normal: ${essensial.shortName} ${formatRupiah(essensial.price)} dan ${complete.shortName} ${formatRupiah(complete.price)}.`,
+      question: 'Siapa yang bisa memakai harga promo?',
+      answer: `Harga promo launching berlaku ${promo.audience}. Harga normalnya: ${essensial.shortName} ${formatRupiah(essensial.price)} dan ${complete.shortName} ${formatRupiah(complete.price)}.`,
     })
   }
 

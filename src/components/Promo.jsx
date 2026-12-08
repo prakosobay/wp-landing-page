@@ -3,14 +3,12 @@ import {
   plans,
   promo,
   isPromoActive,
-  promoEndLabel,
   formatRupiah,
   currentPrice,
 } from '../data/productData.js'
 
-/** Cap bulat bergaya stempel di kertas undangan. */
-export function PromoStamp({ dark = false, className = '' }) {
-  if (!isPromoActive()) return null
+/** Cap bulat bergaya stempel di kertas undangan: kata atas kapital, kata bawah miring. */
+export function Stamp({ top, bottom, dark = false, className = '' }) {
   return (
     <span
       className={`pointer-events-none grid h-[5.25rem] w-[5.25rem] -rotate-[10deg] place-items-center rounded-full border-[1.5px] p-1 text-center ${
@@ -23,26 +21,28 @@ export function PromoStamp({ dark = false, className = '' }) {
         }`}
       >
         <span className="leading-none">
-          <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.22em]">Promo</span>
-          <span className="mt-1 block font-serif text-[13px] italic">launching</span>
+          <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.22em]">{top}</span>
+          <span className="mt-1 block font-serif text-[13px] italic">{bottom}</span>
         </span>
       </span>
     </span>
   )
 }
 
-/** Tanggal akhir promo, dibuat menonjol (tebal + sorotan). */
-export function PromoUntil({ dark = false, short = false }) {
-  const end = promoEndLabel(short)
-  if (!end) return null
+export function PromoStamp(props) {
+  if (!isPromoActive()) return null
+  return <Stamp top="Promo" bottom="launching" {...props} />
+}
+
+/** Siapa yang berhak atas promo, dibuat menonjol (tebal + sorotan). */
+export function PromoAudience({ dark = false, short = false }) {
   return (
     <>
       {' '}
-      s.d.{' '}
       <strong
         className={`px-1.5 py-0.5 font-bold ${dark ? 'bg-paper/20 text-paper' : 'bg-mint text-forest'}`}
       >
-        {end}
+        {short ? promo.audienceShort : promo.audience}
       </strong>
     </>
   )
@@ -75,8 +75,6 @@ export function Price({ plan, dark = false }) {
 /** Pita tipis di atas navbar selama promo berlangsung. */
 export function PromoBar() {
   if (!isPromoActive()) return null
-  const end = promoEndLabel()
-
   return (
     <div className="on-dark bg-forest text-paper">
       <a
@@ -92,11 +90,11 @@ export function PromoBar() {
               {formatRupiah(currentPrice(p))}
             </span>
           ))}
-          {end && <span className="text-paper/70"> ·<PromoUntil dark /></span>}
+          <span className="text-paper/70"> ·<PromoAudience dark /></span>
         </span>
         <span className="whitespace-nowrap sm:hidden">
           mulai {formatRupiah(Math.min(...plans.map(currentPrice)))}
-          {end && <span className="text-paper/70"> ·<PromoUntil dark short /></span>}
+          <span className="text-paper/70"> ·<PromoAudience dark short /></span>
         </span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
       </a>

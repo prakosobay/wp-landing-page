@@ -83,7 +83,7 @@ export default function HowItWorks() {
               Anda mengisi yang krem. Rumus mengerjakan sisanya.
             </h2>
           </div>
-          <p className="max-w-md leading-[1.7] text-muted lg:col-span-4 lg:col-start-9 lg:self-end">
+          <p className="max-w-md leading-[1.7] text-muted lg:col-span-5 lg:col-start-8 lg:self-end">
             Dirancang untuk Google Sheets di laptop, PC, atau tablet. Di HP, file tetap nyaman untuk
             memantau progres.
           </p>

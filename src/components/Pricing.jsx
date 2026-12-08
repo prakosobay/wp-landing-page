@@ -1,6 +1,6 @@
 import { ArrowRight, Plus } from 'lucide-react'
 import CtaButton from './CtaButton.jsx'
-import { Price, PromoStamp, PromoUntil } from './Promo.jsx'
+import { Price, PromoStamp, PromoAudience } from './Promo.jsx'
 import { useOrder } from './OrderModals.jsx'
 import {
   plans,
@@ -112,14 +112,14 @@ export default function Pricing() {
         <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <p className="eyebrow text-forest">
-              Harga{isPromoActive() && ' · Promo launching'}
-              {isPromoActive() && <PromoUntil />}
+              {isPromoActive() ? 'Promo launching' : 'Harga'}
+              {isPromoActive() && <PromoAudience />}
             </p>
             <h2 id="judul-harga" className="h-section mt-5">
               Dua paket. Pilih sesuai <em className="font-normal text-sage">kebutuhan</em> persiapan Anda.
             </h2>
           </div>
-          <p className="max-w-md leading-[1.7] text-ink/75 lg:col-span-4 lg:col-start-9 lg:self-end">
+          <p className="max-w-md text-[17px] leading-[1.7] text-ink/75 lg:col-span-5 lg:col-start-8 lg:self-end">
             Essensial untuk mencatat inti persiapan. Complete bila Anda juga ingin mengelola tabungan,
             mengurus berkas nikah, dan menyiapkan obrolan penting sebelum menikah.
           </p>

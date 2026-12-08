@@ -71,13 +71,15 @@ npm run preview   # opsional: pratinjau hasil build
 export const promo = {
   active: true,          // false = semua harga kembali normal
   label: 'Promo launching',
-  endsAt: '2026-12-31',  // hari terakhir promo (WIB); null = tanpa batas tanggal
+  audience: 'untuk kamu yang mau menikah di tahun 2027', // ditampilkan di semua teks promo
+  audienceShort: 'untuk yang menikah 2027',
+  endsAt: null,          // hari terakhir promo (WIB, 'YYYY-MM-DD'); null = tanpa batas tanggal
 }
 ```
 
-Promo launching saat ini berlaku **sampai 31 Desember 2026**. Selama promo aktif, situs menampilkan pita promo di atas navbar, harga normal dicoret, stempel "Promo launching", dan FAQ masa promo.
+Promo launching saat ini berlaku **untuk kamu yang mau menikah di tahun 2027** (tanpa batas tanggal). Selama promo aktif, situs menampilkan pita promo di atas navbar, harga normal dicoret, stempel "Promo launching", dan FAQ masa promo.
 
-Setelah `endsAt` lewat, tampilan di browser otomatis kembali ke harga normal. HTML pre-render, meta description, dan JSON-LD dibuat saat build; karena itu workflow GitHub Pages **build ulang otomatis setiap hari pukul 00:05 WIB** (lihat `schedule` di `deploy.yml`), sehingga semuanya ikut kembali normal paling lambat beberapa menit setelah promo berakhir.
+Bila `endsAt` diisi, setelah tanggal itu lewat tampilan di browser otomatis kembali ke harga normal. HTML pre-render, meta description, dan JSON-LD dibuat saat build; karena itu workflow GitHub Pages **build ulang otomatis setiap hari pukul 00:05 WIB** (lihat `schedule` di `deploy.yml`), sehingga semuanya ikut kembali normal paling lambat beberapa menit setelah promo berakhir.
 
 > Catatan GitHub: jadwal otomatis di repositori publik dinonaktifkan jika repositori tidak ada aktivitas selama 60 hari. Jika itu terjadi, aktifkan lagi dari tab **Actions**.
 

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check, Eye, MessageCircle, X } from 'lucide-react'
-import { PromoUntil } from './Promo.jsx'
+import { PromoAudience } from './Promo.jsx'
 import {
   plans,
   promo,
@@ -143,7 +143,7 @@ function UpsellDialog({ onClose }) {
       {onPromo && (
         <p className="mt-5 text-[13px] text-muted">
           {complete.shortName} normalnya <s>{formatRupiah(complete.price)}</s>. Harga promo launching
-          <PromoUntil />
+          <PromoAudience />
         </p>
       )}
     </Dialog>
@@ -186,8 +186,7 @@ function PromoDialog({ onClose, onPickEssensial }) {
       </h2>
       <p className="mx-auto mt-4 max-w-sm leading-[1.7] text-muted">
         Harga promo launching berlaku
-        <PromoUntil />. Setelah itu harga kembali normal, jadi lebih baik pesan sekarang daripada
-        menyesal saat persiapan sudah berjalan.
+        <PromoAudience />. Pesan sekarang daripada menyesal saat persiapan sudah berjalan.
       </p>
 
       <dl className="mx-auto mt-6 max-w-sm border-t border-line text-left">
