@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { companions, sample, plans } from '../data/productData.js'
+import { Stamp } from './Promo.jsx'
 
 const complete = plans.find((p) => p.id === 'complete')
 const { lamaran, deeptalk } = companions
@@ -145,10 +146,13 @@ export default function Companions() {
     <section id="bonus" aria-labelledby="judul-bonus" className="grain py-20 sm:py-28">
       <div className="wrap">
         <p className="eyebrow text-forest">Bonus file · Khusus {complete.shortName}</p>
-        <h2 id="judul-bonus" className="h-section mt-5 max-w-3xl">
-          Bukan cuma hari H. Ada juga <em className="font-normal text-sage">obrolan</em> penting sebelum
-          menikah, dan lamarannya.
-        </h2>
+        <div className="mt-5 flex flex-col items-end gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <h2 id="judul-bonus" className="h-section max-w-3xl self-start">
+            Bukan cuma hari H. Ada juga <em className="font-normal text-sage">obrolan</em> penting sebelum
+            menikah, dan lamarannya.
+          </h2>
+          <Stamp top="Bonus" bottom="file" className="shrink-0 sm:mt-1" />
+        </div>
 
         <div role="tablist" aria-label="Pilih bonus file" className="mt-12 flex gap-8 border-b border-ink/20">
           {bonuses.map((b, i) => (
@@ -185,12 +189,12 @@ export default function Companions() {
               }`}
             >
               <div className="lg:col-span-7">{b.visual}</div>
-              <div className="lg:col-span-4 lg:col-start-9 lg:pt-6">
+              <div className="lg:col-span-5 lg:col-start-8 lg:pt-6">
                 <div className="border-t border-ink pt-6">
                   <p className="eyebrow text-muted">Bonus khusus {complete.shortName}</p>
                   <h3 className="mt-3 text-[1.9rem] leading-tight">{b.title}</h3>
                   <p className="mt-1 font-serif italic text-forest">{b.meta}</p>
-                  <p className="mt-4 leading-[1.7] text-ink/75">{b.description}</p>
+                  <p className="mt-4 text-[17px] leading-[1.7] text-ink/75">{b.description}</p>
                 </div>
               </div>
             </div>

@@ -462,7 +462,7 @@ export default function FeatureCards({ className = '' }) {
         <button type="button" onClick={() => go(index + 1)} aria-label="Kartu berikutnya" className={navBtn}>
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
-        <p className="eyebrow ml-2 hidden min-w-0 truncate !text-[10px] text-forest sm:block" aria-live="polite">
+        <p className="eyebrow ml-2 hidden min-w-0 truncate !text-[11px] text-forest sm:block" aria-live="polite">
           {cards[index].label}
         </p>
       </div>
