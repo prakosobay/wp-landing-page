@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, Check, Eye, MessageCircle, X } from 'lucide-react'
 import { PromoAudience } from './Promo.jsx'
+import { track } from '../utils/analytics.js'
 import {
   plans,
   promo,
@@ -13,7 +14,7 @@ import {
   whatsapp,
 } from '../data/productData.js'
 
-const essensial = plans.find((p) => p.id === 'essensial')
+const esensial = plans.find((p) => p.id === 'esensial')
 const complete = plans.find((p) => p.id === 'complete')
 
 const OrderContext = createContext({ openUpsell: () => {} })
@@ -91,10 +92,10 @@ function Dialog({ onClose, labelledBy, children }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Pop-up penawaran upgrade (saat memilih Essensial)                    */
+/* Pop-up penawaran upgrade (saat memilih Esensial)                    */
 /* ------------------------------------------------------------------ */
 function UpsellDialog({ onClose }) {
-  const diff = currentPrice(complete) - currentPrice(essensial)
+  const diff = currentPrice(complete) - currentPrice(esensial)
   const onPromo = isPromoActive() && complete.promoPrice
 
   return (
@@ -104,7 +105,7 @@ function UpsellDialog({ onClose }) {
         Tambah {formatRupiah(diff)}, dapat <em className="font-normal text-sage">Complete</em>.
       </h2>
       <p className="mx-auto mt-4 max-w-sm leading-[1.7] text-muted">
-        {essensial.shortName} mencakup catatan inti persiapan. Dengan {complete.shortName}, Anda juga mendapat:
+        {esensial.shortName} mencakup catatan inti persiapan. Dengan {complete.shortName}, kamu juga mendapat:
       </p>
 
       <ul className="mt-6 border-t border-line text-left text-[15px]">
@@ -129,13 +130,13 @@ function UpsellDialog({ onClose }) {
           <span className="sr-only"> (membuka tab baru)</span>
         </a>
         <a
-          href={orderLink(essensial)}
+          href={orderLink(esensial)}
           target="_blank"
           rel="noopener noreferrer"
           onClick={onClose}
           className="btn btn-line w-full"
         >
-          Tetap pilih {essensial.shortName} · {formatRupiah(currentPrice(essensial))}
+          Tetap pilih {esensial.shortName} · {formatRupiah(currentPrice(esensial))}
           <span className="sr-only"> (membuka tab baru)</span>
         </a>
       </div>
@@ -151,7 +152,7 @@ function UpsellDialog({ onClose }) {
 }
 
 /* ------------------------------------------------------------------ */
-/* Pop-up ajakan beli (15 detik setelah halaman dibuka)                 */
+/* Pop-up ajakan beli (exit-intent di desktop, scroll di layar sentuh)  */
 /* ------------------------------------------------------------------ */
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -172,27 +173,50 @@ function useCountdown() {
   }
 }
 
-function PromoDialog({ onClose, onPickEssensial }) {
+/**
+ * variant 'exit'   : pengunjung terdeteksi mau meninggalkan halaman (desktop).
+ * variant 'scroll' : pengunjung sudah melewati section Harga tanpa memesan (HP/tablet).
+ */
+function PromoDialog({ variant, onClose, onPickEsensial }) {
   const countdown = useCountdown()
   const chat = whatsapp('Halo Teman Wedding, saya mau bertanya soal promo launching.')
 
   return (
     <Dialog onClose={onClose} labelledBy="judul-promo">
-      <p className="eyebrow text-forest">Tunggu sebentar…</p>
-      <h2 id="judul-promo" className="mt-4 text-[clamp(1.7rem,5.4vw,2.3rem)] leading-[1.15]">
-        Sebelum pergi,
-        <br />
-        amankan <em className="font-normal text-sage">harga launching.</em>
-      </h2>
-      <p className="mx-auto mt-4 max-w-sm leading-[1.7] text-muted">
-        Harga promo launching berlaku
-        <PromoAudience />. Pesan sekarang daripada menyesal saat persiapan sudah berjalan.
-      </p>
+      {variant === 'exit' ? (
+        <>
+          <p className="eyebrow text-forest">Tunggu sebentar…</p>
+          <h2 id="judul-promo" className="mt-4 text-[clamp(1.7rem,5.4vw,2.3rem)] leading-[1.15]">
+            Sebelum pergi,
+            <br />
+            amankan <em className="font-normal text-sage">harga launching.</em>
+          </h2>
+          <p className="mx-auto mt-4 max-w-sm leading-[1.7] text-muted">
+            Harga promo launching berlaku
+            <PromoAudience />. Pesan sekarang daripada menyesal saat persiapan sudah berjalan.
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="eyebrow text-forest">Masih menimbang?</p>
+          <h2 id="judul-promo" className="mt-4 text-[clamp(1.7rem,5.4vw,2.3rem)] leading-[1.15]">
+            Pilih paket yang <em className="font-normal text-sage">pas</em> untukmu.
+          </h2>
+          <p className="mx-auto mt-4 max-w-sm leading-[1.7] text-muted">
+            {esensial.shortName} untuk catatan inti persiapan. {complete.shortName} kalau kamu juga ingin
+            mengurus tabungan dan berkas nikah sampai KUA. Harga promo launching berlaku
+            <PromoAudience />.
+          </p>
+        </>
+      )}
 
       <dl className="mx-auto mt-6 max-w-sm border-t border-line text-left">
         {plans.map((p) => (
           <div key={p.id} className="flex items-baseline justify-between gap-4 border-b border-line py-3">
-            <dt className="font-serif text-lg">{p.shortName}</dt>
+            <dt className="font-serif text-lg">
+              {p.shortName}
+              <span className="mt-0.5 block font-sans text-[13px] leading-snug text-muted">{p.popupNote}</span>
+            </dt>
             <dd className="text-right">
               <s className="mr-2 text-[14px] text-muted/80">{formatRupiah(p.price)}</s>
               <span className="font-serif text-xl text-forest">{formatRupiah(currentPrice(p))}</span>
@@ -213,9 +237,9 @@ function PromoDialog({ onClose, onPickEssensial }) {
           <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
           <span className="sr-only"> (membuka tab baru)</span>
         </a>
-        {/* Essensial selalu lewat pop-up upgrade, sama seperti di kartu harga. */}
-        <button type="button" onClick={onPickEssensial} className="btn btn-line w-full">
-          Pesan {essensial.shortName} · {formatRupiah(currentPrice(essensial))}
+        {/* Esensial selalu lewat pop-up upgrade, sama seperti di kartu harga. */}
+        <button type="button" onClick={() => onPickEsensial('popup-promo')} className="btn btn-line w-full">
+          Pesan {esensial.shortName} · {formatRupiah(currentPrice(esensial))}
         </button>
         <a href="#isi" onClick={onClose} className="link-underline inline-flex items-center gap-2 text-[15px] text-forest">
           <Eye className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
@@ -251,15 +275,18 @@ function PromoDialog({ onClose, onPickEssensial }) {
 /* ------------------------------------------------------------------ */
 export function OrderProvider({ children }) {
   const [upsellOpen, setUpsellOpen] = useState(false)
-  const [promoOpen, setPromoOpen] = useState(false)
+  // null = tertutup; 'exit' / 'scroll' = terbuka dengan copy sesuai pemicunya.
+  const [promoVariant, setPromoVariant] = useState(null)
   const upsellRef = useRef(false)
 
-  const openUpsell = useCallback(() => {
-    setPromoOpen(false)
+  /** lokasi: dari mana pop-up upgrade dibuka (untuk event GTM). */
+  const openUpsell = useCallback((lokasi = 'harga') => {
+    track('buka_upgrade', { lokasi })
+    setPromoVariant(null)
     setUpsellOpen(true)
   }, [])
   const closeUpsell = useCallback(() => setUpsellOpen(false), [])
-  const closePromo = useCallback(() => setPromoOpen(false), [])
+  const closePromo = useCallback(() => setPromoVariant(null), [])
 
   useEffect(() => {
     upsellRef.current = upsellOpen
@@ -267,7 +294,7 @@ export function OrderProvider({ children }) {
 
   useEffect(() => {
     if (!isPromoActive()) return undefined
-    const { delayMs, oncePerSession } = promo.popup
+    const { exitIntent, scrollPastPricing, oncePerSession } = promo.popup
 
     const seen = () => {
       try {
@@ -278,18 +305,69 @@ export function OrderProvider({ children }) {
     }
     if (seen()) return undefined
 
-    const timer = setTimeout(() => {
+    const cleanups = []
+    const stop = () => cleanups.forEach((fn) => fn())
+
+    // Pengunjung yang sudah menekan tombol pesan / WhatsApp tidak perlu dibujuk lagi.
+    let ordered = false
+    const onClick = (e) => {
+      const href = e.target.closest?.('a[href]')?.getAttribute('href') || ''
+      if (href.includes('wa.me/') || plans.some((p) => p.checkoutUrl && href === p.checkoutUrl)) {
+        ordered = true
+        stop()
+      }
+    }
+    document.addEventListener('click', onClick, true)
+    cleanups.push(() => document.removeEventListener('click', onClick, true))
+
+    const show = (variant) => {
       // Jangan menimpa pop-up upgrade yang sedang dibuka pengunjung.
-      if (upsellRef.current || seen()) return
+      if (ordered || upsellRef.current || seen()) return
       try {
         sessionStorage.setItem(SESSION_KEY, '1')
       } catch {
         /* sessionStorage diblokir: pop-up tetap tampil sekali di halaman ini */
       }
-      setPromoOpen(true)
-    }, delayMs)
+      stop()
+      track('popup_promo', { pemicu: variant })
+      setPromoVariant(variant)
+    }
 
-    return () => clearTimeout(timer)
+    const hasMouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+
+    if (hasMouse && exitIntent) {
+      // Exit-intent: kursor keluar lewat tepi atas jendela. Baru aktif setelah 5 detik
+      // agar gerakan mouse saat halaman baru dibuka tidak langsung memicunya.
+      let armed = false
+      const armTimer = setTimeout(() => {
+        armed = true
+      }, 5000)
+      const onMouseOut = (e) => {
+        if (armed && !e.relatedTarget && e.clientY <= 0) show('exit')
+      }
+      document.addEventListener('mouseout', onMouseOut)
+      cleanups.push(() => {
+        clearTimeout(armTimer)
+        document.removeEventListener('mouseout', onMouseOut)
+      })
+    }
+
+    const pricing = document.getElementById('harga')
+    if (!hasMouse && scrollPastPricing && pricing && 'IntersectionObserver' in window) {
+      // Scroll trigger: section Harga sudah dilewati ke bawah. Panggilan pertama observer
+      // (saat halaman dibuka) diabaikan, supaya pengunjung yang langsung membuka link ke
+      // bagian bawah halaman (mis. #faq) tidak langsung disambut pop-up.
+      let first = true
+      const observer = new IntersectionObserver((entries) => {
+        const entry = entries[entries.length - 1]
+        if (!first && !entry.isIntersecting && entry.boundingClientRect.bottom <= 0) show('scroll')
+        first = false
+      })
+      observer.observe(pricing)
+      cleanups.push(() => observer.disconnect())
+    }
+
+    return stop
   }, [])
 
   const value = useMemo(() => ({ openUpsell }), [openUpsell])
@@ -298,7 +376,9 @@ export function OrderProvider({ children }) {
     <OrderContext.Provider value={value}>
       {children}
       {upsellOpen && <UpsellDialog onClose={closeUpsell} />}
-      {promoOpen && <PromoDialog onClose={closePromo} onPickEssensial={openUpsell} />}
+      {promoVariant && (
+        <PromoDialog variant={promoVariant} onClose={closePromo} onPickEsensial={openUpsell} />
+      )}
     </OrderContext.Provider>
   )
 }

@@ -4,12 +4,16 @@ Landing page satu halaman untuk **Teman Wedding**, template wedding planner di G
 
 | Paket | Isi | Normal | Promo launching |
 | --- | --- | --- | --- |
-| Essensial Wedding Planner | Planner (Lite), tanpa file bonus | Rp59.000 | Rp39.000 |
+| Esensial Wedding Planner | Planner (Lite), tanpa file bonus | Rp59.000 | Rp39.000 |
 | Complete Wedding Planner | Planner (Premium) + Teman Lamaran + Deep Talk Couples | Rp139.000 | Rp74.000 |
 
-Teman Lamaran dan Deep Talk Couples adalah bonus khusus Complete. Memilih Essensial membuka pop-up penawaran upgrade ke Complete; pesan WhatsApp mengikuti paket yang dipilih akhirnya.
+Teman Lamaran dan Deep Talk Couples adalah bonus khusus Complete. Memilih Esensial membuka pop-up penawaran upgrade ke Complete; pesan WhatsApp mengikuti paket yang dipilih akhirnya.
 
-Pop-up ajakan beli (promo launching) muncul 15 detik setelah halaman dibuka; atur di `promo.popup` pada `productData.js` (`delayMs`, `oncePerSession`).
+Pop-up ajakan beli (promo launching) muncul sekali per sesi: di desktop saat kursor keluar lewat atas jendela (exit-intent), di HP/tablet setelah pengunjung menggulir melewati section Harga. Tidak muncul bila pengunjung sudah menekan tombol pesan/WhatsApp. Atur di `promo.popup` pada `productData.js` (`exitIntent`, `scrollPastPricing`, `oncePerSession`).
+
+Info cara pesan dan pembayaran (metode bayar, kanal dan waktu pengiriman link) diatur di `order` dan `orderSteps` pada `productData.js`. Panduan mendaftarkan situs ke Google Search Console ada di [`docs/panduan-google-search-console.md`](docs/panduan-google-search-console.md).
+
+Google Tag Manager (`GTM-TVPP9KTB`) dipasang di `index.html`. Situs mengirim event `klik_pesan`, `klik_whatsapp`, `buka_upgrade`, dan `popup_promo` ke `dataLayer` (lihat `src/utils/analytics.js`). Cara menyambungkannya ke GA4 ada di [`docs/panduan-gtm-ga4.md`](docs/panduan-gtm-ga4.md).
 
 Dibangun dengan React, Vite, dan Tailwind CSS v3, siap di-deploy sebagai situs statis di GitHub Pages.
 
@@ -111,7 +115,7 @@ Contoh:
 
 ```js
 // di dalam plans
-{ id: 'essensial', /* ... */ checkoutUrl: 'https://contoh.com/checkout/essensial' }
+{ id: 'esensial', /* ... */ checkoutUrl: 'https://contoh.com/checkout/esensial' }
 ```
 
 ## Deploy ke GitHub Pages
@@ -159,7 +163,7 @@ product-landing-page/
 │   │   ├── Registration.jsx            # teaser Complete: 28 berkas nikah
 │   │   ├── Companions.jsx              # Teman Lamaran & Deep Talk Couples
 │   │   ├── Promo.jsx                   # pita promo, stempel, harga coret, tanggal promo
-│   │   ├── OrderModals.jsx             # pop-up promo (15 dtk) & pop-up upgrade Essensial → Complete
+│   │   ├── OrderModals.jsx             # pop-up promo (exit-intent/scroll) & pop-up upgrade Esensial → Complete
 │   │   ├── HowItWorks.jsx              # cara pakai + potongan sheet Master Data
 │   │   ├── Pricing.jsx, FAQ.jsx
 │   │   ├── FinalCTA.jsx, Footer.jsx    # penutup bergaya kartu undangan

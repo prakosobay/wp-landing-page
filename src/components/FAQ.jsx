@@ -59,7 +59,7 @@ export default function FAQ() {
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow text-forest">FAQ</p>
             <h2 id="judul-faq" className="h-section mt-5">
-              Sebelum Anda memesan.
+              Sebelum kamu memesan.
             </h2>
             {wa && (
               <p className="mt-6 max-w-xs leading-[1.7] text-muted">

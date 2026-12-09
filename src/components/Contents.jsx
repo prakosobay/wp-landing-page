@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react'
 import { sheets, companionRows, plans } from '../data/productData.js'
 
-const [essensial, complete] = plans
+const [esensial, complete] = plans
 
 function Availability({ value }) {
   if (typeof value === 'string') {
@@ -35,7 +35,7 @@ function Row({ item, index }) {
         </span>
       </th>
       <td className="py-7 text-center">
-        <Availability value={item.essensial} />
+        <Availability value={item.esensial} />
       </td>
       <td className="bg-mint/40 py-7 text-center">
         <Availability value={item.complete} />
@@ -76,7 +76,7 @@ export default function Contents() {
               masuk ke anggaran, dan Dashboard merangkum semuanya tanpa perlu diisi.
             </p>
             <dl className="mt-8 flex gap-10 border-t border-line pt-5">
-              <Count plan={essensial} sheetsCount={count('essensial')} filesCount={files('essensial')} />
+              <Count plan={esensial} sheetsCount={count('esensial')} filesCount={files('esensial')} />
               <Count plan={complete} sheetsCount={count('complete')} filesCount={files('complete')} accent />
             </dl>
           </div>
@@ -85,7 +85,7 @@ export default function Contents() {
         <div className="lg:col-span-8">
           <table className="w-full border-collapse text-left">
             <caption className="sr-only">
-              Daftar sheet dan file pendamping, serta ketersediaannya di paket {essensial.name} dan{' '}
+              Daftar sheet dan file pendamping, serta ketersediaannya di paket {esensial.name} dan{' '}
               {complete.name}
             </caption>
             <thead>
@@ -97,7 +97,7 @@ export default function Contents() {
                   Planner pernikahan
                 </th>
                 <th scope="col" className="eyebrow w-[4.5rem] pb-3 text-center font-medium text-muted sm:w-24">
-                  {essensial.shortName}
+                  {esensial.shortName}
                 </th>
                 <th scope="col" className="eyebrow w-[4.5rem] pb-3 text-center font-medium text-forest sm:w-24">
                   {complete.shortName}

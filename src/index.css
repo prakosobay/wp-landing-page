@@ -58,7 +58,7 @@
 
   /* Label kapital berjarak lebar, meniru teks kecil pada undangan cetak. */
   .eyebrow {
-    @apply font-sans text-[11px] font-medium uppercase leading-relaxed tracking-[0.26em] sm:text-xs;
+    @apply font-sans text-xs font-medium uppercase leading-relaxed tracking-[0.26em];
   }
 
   .h-section {

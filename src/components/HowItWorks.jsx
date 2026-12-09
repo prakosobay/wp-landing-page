@@ -50,7 +50,7 @@ function SheetFragment() {
       <figcaption className="mt-6 grid gap-3 text-[14px] text-muted sm:grid-cols-2">
         <span className="flex items-center gap-3">
           <span aria-hidden="true" className="h-4 w-4 shrink-0 border border-line bg-paper" />
-          Sel krem: diisi oleh Anda
+          Sel krem: kamu isi sendiri
         </span>
         <span className="flex items-center gap-3">
           <span aria-hidden="true" className="h-4 w-4 shrink-0 border border-[#CBD9CF] bg-[#EEF5F0]" />
@@ -80,7 +80,7 @@ export default function HowItWorks() {
           <div className="lg:col-span-7">
             <p className="eyebrow text-forest">Cara pakai</p>
             <h2 id="judul-cara" className="h-section mt-5">
-              Anda mengisi yang krem. Rumus mengerjakan sisanya.
+              Kamu mengisi yang krem. Rumus mengerjakan sisanya.
             </h2>
           </div>
           <p className="max-w-md leading-[1.7] text-muted lg:col-span-5 lg:col-start-8 lg:self-end">

@@ -23,7 +23,7 @@ export default function FinalCTA() {
               id="judul-cta"
               className="mt-6 font-serif text-[clamp(1.75rem,5vw,2.4rem)] !font-normal uppercase leading-[1.45] tracking-[0.2em] !text-forest"
             >
-              Anda
+              Kamu
               <span className="block normal-case italic tracking-normal text-sage">&amp;</span>
               Pasangan
             </h2>
