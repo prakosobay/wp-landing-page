@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import Envelope from './Envelope.jsx'
 import FeatureCards from './FeatureCards.jsx'
 import { PromoAudience } from './Promo.jsx'
@@ -25,7 +24,7 @@ function DetailCard({ className = '' }) {
       <p className="mt-3 font-serif text-lg uppercase tracking-[0.22em] text-forest">
         Isi Complete
       </p>
-      <ul className="mt-6 space-y-1.5 text-[11px] uppercase tracking-[0.2em] text-ink/75">
+      <ul className="mt-6 space-y-1.5 text-xs uppercase tracking-[0.2em] text-ink/75">
         {sheets.map((s) => (
           <li key={s.name}>{s.name}</li>
         ))}
@@ -46,7 +45,9 @@ const captionClass = 'text-base leading-relaxed text-muted sm:text-lg'
 
 function StationeryScene() {
   return (
-    <figure className="grain">
+    // overflow-x-clip: kartu belakang di tumpukan digeser ke kanan (efek "peek"); di layar
+    // 360px bisa melewati tepi layar dan membuat halaman bisa digeser ke samping.
+    <figure className="grain overflow-x-clip">
       <div className="wrap py-14 sm:py-20 lg:py-24">
         <div className="mx-auto grid max-w-5xl items-start gap-10 md:grid-cols-[minmax(0,1fr)_15rem] lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-16">
           <div className="relative min-w-0">
@@ -81,7 +82,6 @@ function DeviceMockup() {
   const bezel = 'bg-[#1c2b26]'
   return (
     <figure className="w-full max-w-[32rem]">
-      <p className="mb-4 font-serif text-[17px] font-medium leading-[1.03] tracking-[-0.025em]">Dashboard</p>
       <div className="relative pb-14 pr-3 sm:pb-16 sm:pr-8">
         {/* Monitor */}
         <div>
@@ -122,161 +122,62 @@ function DeviceMockup() {
   )
 }
 
-const SLIDE_MS = 6500
-
-const navBtn =
-  'grid h-10 w-10 place-items-center border border-ink/30 text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper'
-
-/**
- * Carousel hero: slide 1 (default) = mockup perangkat, slide 2 = headline.
- * Kedua slide selalu ada di HTML (h1 tetap terbaca mesin pencari); slide yang tidak aktif
- * disembunyikan dengan `inert`. Berputar otomatis, berhenti saat di-hover/fokus
- * atau setelah pengunjung memilih slide sendiri.
- */
-function HeroCarousel() {
-  const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const [autoplay, setAutoplay] = useState(true)
-  const count = 2
-  const touchX = useRef(null)
-
-  useEffect(() => {
-    if (!autoplay || paused) return undefined
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const id = setTimeout(() => setIndex((i) => (i + 1) % count), SLIDE_MS)
-    return () => clearTimeout(id)
-  }, [index, paused, autoplay])
-
-  const go = (next) => {
-    setAutoplay(false)
-    setIndex((next + count) % count)
-  }
-
-  const slide = (i) =>
-    `[grid-area:1/1] transition-opacity duration-500 ${
-      index === i ? 'opacity-100' : 'pointer-events-none opacity-0'
-    }`
-
-  return (
-    <div
-      role="group"
-      aria-roledescription="carousel"
-      aria-label="Sorotan Teman Wedding"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-      onTouchStart={(e) => {
-        touchX.current = e.touches[0].clientX
-      }}
-      onTouchEnd={(e) => {
-        if (touchX.current === null) return
-        const dx = e.changedTouches[0].clientX - touchX.current
-        touchX.current = null
-        if (Math.abs(dx) > 50) go(index + (dx < 0 ? 1 : -1))
-      }}
-    >
-      <div className="grid">
-        <div
-          role="group"
-          aria-roledescription="slide"
-          aria-label="1 dari 2: tampilan dashboard"
-          inert={index !== 0}
-          className={`${slide(0)} max-w-[32rem] self-center`}
-        >
-          <DeviceMockup />
-        </div>
-
-        <div
-          role="group"
-          aria-roledescription="slide"
-          aria-label="2 dari 2: headline"
-          inert={index !== 1}
-          className={`${slide(1)} self-center`}
-        >
-          <h1
-            id="judul-hero"
-            className="text-[clamp(2.6rem,6.6vw,5.4rem)] leading-[1.03] tracking-[-0.025em]"
-          >
-            Teman dalam <em className="font-normal text-sage">setiap</em> persiapan pernikahan, sampai
-            hari&nbsp;H.
-          </h1>
-
-          <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <a href="#harga" className="btn btn-solid">
-              Pilih paket
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-            </a>
-            <a href="#isi" className="btn btn-line">
-              Lihat isi file
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigasi statis di bawah slide: posisinya tidak berubah saat slide berganti. */}
-      <div className="mt-6 flex items-center gap-3">
-        <button type="button" onClick={() => go(index - 1)} aria-label="Slide sebelumnya" className={navBtn}>
-          <ChevronLeft className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-        </button>
-        <div className="flex items-center" role="group" aria-label="Pilih slide">
-          {[0, 1].map((i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => go(i)}
-              aria-label={`Slide ${i + 1}`}
-              aria-current={index === i}
-              className="grid h-10 w-7 place-items-center"
-            >
-              <span
-                aria-hidden="true"
-                className={`block h-[3px] transition-all duration-300 ${
-                  index === i ? 'w-6 bg-forest' : 'w-3 bg-ink/25'
-                }`}
-              />
-            </button>
-          ))}
-        </div>
-        <button type="button" onClick={() => go(index + 1)} aria-label="Slide berikutnya" className={navBtn}>
-          <ChevronRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-        </button>
-      </div>
-    </div>
-  )
-}
-
 export default function Hero() {
   return (
     <section id="beranda" aria-labelledby="judul-hero">
-      <div className="wrap pt-6 sm:pt-10">
-        <div className="grid gap-10 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-8">
-          <div className="animate-fade-up lg:col-span-8">
-            <HeroCarousel />
+      <div className="wrap pt-8 sm:pt-12">
+        {/* Hero statis: headline, penjelasan, dan tombol langsung terlihat tanpa menunggu
+            animasi atau carousel (lebih cepat dipahami, lebih baik untuk LCP & screen reader). */}
+        <div className="grid items-center gap-12 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            {/* Baris kecil di atas ikut menjadi bagian H1 agar kata kunci yang dicari orang
+                ("template wedding planner Google Sheets") ada di heading utama, tanpa
+                mengganti tagline merek. */}
+            <h1 id="judul-hero">
+              <span className="eyebrow block text-forest">Template wedding planner · Google Sheets</span>
+              <span className="mt-4 block text-[clamp(2.3rem,6vw,4.6rem)] leading-[1.04] tracking-[-0.025em]">
+                Teman dalam <em className="font-normal text-sage">setiap</em> persiapan pernikahan,
+                sampai hari&nbsp;H.
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-[17px] leading-[1.7] text-ink/80 sm:text-lg">{product.intro}</p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href="#harga" className="btn btn-solid">
+                Pilih paket
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+              </a>
+              <a href="#isi" className="btn btn-line">
+                Lihat isi file
+              </a>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-t border-line pt-5">
+              <div>
+                {isPromoActive() && (
+                  <p className="eyebrow !text-xs text-forest">
+                    {promo.label}
+                    <PromoAudience short />
+                  </p>
+                )}
+                <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 font-serif text-lg text-ink">
+                  Mulai
+                  {isPromoActive() && (
+                    <span className="text-muted">
+                      <span className="sr-only">harga normal </span>
+                      <s>{formatRupiah(lowest.price)}</s>
+                      <span className="sr-only"> harga promo</span>
+                    </span>
+                  )}
+                  <span className="text-2xl text-forest">{formatRupiah(currentPrice(lowest))}</span>
+                </p>
+              </div>
+              <p className="font-serif text-lg italic text-forest">{product.hashtag}</p>
+            </div>
           </div>
 
-          <div className="animate-fade-up [animation-delay:120ms] lg:col-span-4 lg:pt-3">
-            <p className="max-w-md text-[17px] leading-[1.7] text-ink/80">{product.intro}</p>
-            <p className="mt-5 font-serif text-xl italic text-forest">{product.hashtag}</p>
-            <div className="mt-6 border-t border-line pt-4">
-              {isPromoActive() && (
-                <p className="eyebrow !text-[10px] text-forest">
-                  {promo.label}
-                  <PromoAudience short />
-                </p>
-              )}
-              <p className="mt-1 flex flex-wrap items-baseline gap-x-2.5 font-serif text-lg text-ink">
-                Mulai
-                {isPromoActive() && (
-                  <span className="text-muted">
-                    <span className="sr-only">harga normal </span>
-                    <s>{formatRupiah(lowest.price)}</s>
-                    <span className="sr-only"> harga promo</span>
-                  </span>
-                )}
-                <span className="text-2xl text-forest">{formatRupiah(currentPrice(lowest))}</span>
-              </p>
-            </div>
+          <div className="animate-fade-up [animation-delay:120ms] lg:col-span-5">
+            <DeviceMockup />
           </div>
         </div>
       </div>

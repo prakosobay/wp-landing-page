@@ -23,7 +23,7 @@ export default function Registration() {
           <div className="lg:col-span-5 lg:col-start-8 lg:self-end">
             <p className="text-[17px] leading-[1.7] text-paper/80">
               Berkas apa yang dibawa, surat apa yang keluar, dan ke mana mengurusnya, semuanya sudah
-              dipetakan berurutan. Anda tinggal mencentang satu per satu.
+              dipetakan berurutan. Kamu tinggal mencentang satu per satu.
             </p>
           </div>
         </div>

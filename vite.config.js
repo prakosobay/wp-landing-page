@@ -38,6 +38,11 @@ function seoPlugin() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
+      // Memberi tahu Google nama situs ("Teman Wedding") yang tampil di atas hasil
+      // pencarian, terpisah dari <title> yang berisi kata kunci.
+      ...(siteUrl
+        ? [{ '@type': 'WebSite', name: product.name, url: siteUrl, inLanguage: 'id-ID' }]
+        : []),
       {
         '@type': 'Organization',
         name: product.name,

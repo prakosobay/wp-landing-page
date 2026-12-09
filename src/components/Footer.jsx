@@ -1,4 +1,4 @@
-import { product, navLinks, contact } from '../data/productData.js'
+import { product, navLinks, contact, privacy } from '../data/productData.js'
 import { isRealLink } from '../utils/links.js'
 
 export default function Footer() {
@@ -17,7 +17,8 @@ export default function Footer() {
           </div>
 
           <nav aria-label="Navigasi footer" className="md:col-span-3">
-            <h2 className="eyebrow !font-sans !font-medium !text-muted">Halaman</h2>
+            {/* Label kolom, bukan heading: menjaga kerangka heading halaman tetap rapi. */}
+            <p className="eyebrow text-muted">Halaman</p>
             <ul className="mt-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
@@ -33,7 +34,7 @@ export default function Footer() {
           </nav>
 
           <div className="md:col-span-4">
-            <h2 className="eyebrow !font-sans !font-medium !text-muted">Kontak</h2>
+            <p className="eyebrow text-muted">Kontak</p>
             <dl className="mt-4 space-y-4">
               {contact.map((c) => (
                 <div key={c.label}>
@@ -44,7 +45,7 @@ export default function Footer() {
                         href={c.href}
                         target={c.href.startsWith('http') ? '_blank' : undefined}
                         rel="noopener noreferrer"
-                        className="link-underline text-ink"
+                        className="link-underline inline-block py-1 text-ink"
                       >
                         {c.value}
                       </a>
@@ -61,6 +62,19 @@ export default function Footer() {
         <p className="mt-16 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6 text-[13px] text-muted">
           <span suppressHydrationWarning>&copy; {year} {product.name}. Hak cipta dilindungi.</span>
           <span>Template dilindungi UU No. 28 Tahun 2014 tentang Hak Cipta.</span>
+        </p>
+
+        <p className="mt-4 max-w-3xl text-[13px] leading-[1.7] text-muted">
+          <span className="text-ink">Privasi.</span> {privacy.note}{' '}
+          <a
+            href={privacy.link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline inline-block py-1 text-ink"
+          >
+            {privacy.link.label}
+          </a>
+          .
         </p>
       </div>
     </footer>

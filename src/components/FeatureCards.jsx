@@ -15,7 +15,10 @@ function FeatureCard({ eyebrow, title, foot, children }) {
   return (
     <div className="flex h-full flex-col bg-paper px-5 py-8 shadow-paper sm:px-8 sm:py-10">
       <p className="eyebrow text-muted">{eyebrow}</p>
-      <h3 className="mt-3 text-[1.4rem] leading-[1.2] text-forest sm:text-[1.6rem]">{title}</h3>
+      {/* Bukan heading: kartu ini ilustrasi di dalam hero, agar urutan heading tetap H1 → H2. */}
+      <p className="mt-3 font-serif text-[1.4rem] font-medium leading-[1.2] text-forest [text-wrap:balance] sm:text-[1.6rem]">
+        {title}
+      </p>
       <div className="mb-6 mt-6">{children}</div>
       <p className="mt-auto border-t border-line pt-3 text-[12px] italic text-muted">{foot}</p>
     </div>
@@ -462,7 +465,7 @@ export default function FeatureCards({ className = '' }) {
         <button type="button" onClick={() => go(index + 1)} aria-label="Kartu berikutnya" className={navBtn}>
           <ChevronRight className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
         </button>
-        <p className="eyebrow ml-2 hidden min-w-0 truncate !text-[11px] text-forest sm:block" aria-live="polite">
+        <p className="eyebrow ml-2 hidden min-w-0 truncate !text-xs text-forest sm:block" aria-live="polite">
           {cards[index].label}
         </p>
       </div>

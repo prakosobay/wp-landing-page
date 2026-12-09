@@ -11,6 +11,7 @@ import {
 export function Stamp({ top, bottom, dark = false, className = '' }) {
   return (
     <span
+      aria-hidden="true"
       className={`pointer-events-none grid h-[5.25rem] w-[5.25rem] -rotate-[10deg] place-items-center rounded-full border-[1.5px] p-1 text-center ${
         dark ? 'border-paper/80 text-paper' : 'border-forest text-forest'
       } ${className}`}
@@ -59,7 +60,7 @@ export function Price({ plan, dark = false }) {
         <p className={`flex items-baseline gap-3 text-[15px] ${muted}`}>
           <span className="sr-only">Harga normal</span>
           <s className="decoration-[1.5px]">{formatRupiah(plan.price)}</s>
-          <span className={`eyebrow !text-[10px] ${dark ? 'text-sage-soft' : 'text-forest'}`}>
+          <span className={`eyebrow !text-xs ${dark ? 'text-sage-soft' : 'text-forest'}`}>
             Hemat {formatRupiah(plan.price - plan.promoPrice)}
           </span>
         </p>
@@ -79,9 +80,9 @@ export function PromoBar() {
     <div className="on-dark bg-forest text-paper">
       <a
         href="#harga"
-        className="wrap flex min-h-[40px] items-center justify-center gap-2 py-2 text-center text-[13px] tracking-[0.02em]"
+        className="wrap flex min-h-[40px] flex-wrap items-center justify-center gap-x-2 gap-y-1 py-2 text-center text-[13px] tracking-[0.02em]"
       >
-        <span className="eyebrow whitespace-nowrap !text-[10px] text-sage-soft">{promo.label}</span>
+        <span className="eyebrow whitespace-nowrap !text-xs text-sage-soft">{promo.label}</span>
         <span className="hidden sm:inline">
           {plans.map((p, i) => (
             <span key={p.id}>
@@ -92,8 +93,10 @@ export function PromoBar() {
           ))}
           <span className="text-paper/70"> ·<PromoAudience dark /></span>
         </span>
-        <span className="whitespace-nowrap sm:hidden">
-          mulai {formatRupiah(Math.min(...plans.map(currentPrice)))}
+        {/* Di HP teks boleh turun baris: jangan pakai nowrap, karena itu yang membuat
+            halaman melebar melewati layar (bisa digeser ke samping). */}
+        <span className="sm:hidden">
+          <span className="whitespace-nowrap">mulai {formatRupiah(Math.min(...plans.map(currentPrice)))}</span>
           <span className="text-paper/70"> ·<PromoAudience dark short /></span>
         </span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
