@@ -3,10 +3,10 @@
 **Diperbarui:** 9 Desember 2026
 **Branch kerja:** `update/perbaikan-audit`
 
-> **Status penting:** perubahan yang berstatus **Selesai** sudah dikerjakan dan diuji di
-> komputer lokal, tetapi **belum di-commit, belum di-merge, dan belum tayang** di
-> temanwedding.com. Website live baru berubah setelah branch ini di-merge ke `main`
-> (deploy GitHub Pages berjalan otomatis).
+> **Status penting:** perubahan yang berstatus **Selesai** sudah di-commit dan di-push ke
+> GitHub (branch `update/perbaikan-audit`), tetapi **belum di-merge dan belum tayang** di
+> temanwedding.com. Website live baru berubah setelah Pull Request dibuat dan di-merge ke
+> `main` (deploy GitHub Pages berjalan otomatis).
 
 ---
 
@@ -51,7 +51,7 @@ Domain temanwedding.com baru didaftarkan pada 30 November 2026, dan belum ada we
 
 **Keterangan status:**
 
-- ✅ **Selesai**: sudah dikerjakan dan diuji di branch, belum tayang.
+- ✅ **Selesai**: sudah dikerjakan, diuji, dan di-push ke branch, belum tayang.
 - 🟡 **Menunggu kamu**: butuh tindakan atau keputusan dari pemilik website.
 - ⏸️ **Hold**: sengaja ditahan dulu.
 - 🔜 **Nanti**: dikerjakan di tahap berikutnya.
@@ -75,7 +75,8 @@ Domain temanwedding.com baru didaftarkan pada 30 November 2026, dan belum ada we
 | 15 | Checkout otomatis (Lynk.id / Mayar / dll.) | Low–Medium | ⏸️ Hold | Pemesanan tetap lewat WhatsApp. |
 | 16 | Halaman konten SEO (syarat nikah KUA, seserahan, dll.) | Low (jangka panjang) | 🔜 Nanti | |
 | — | Catatan privasi di footer (karena GA4 memakai cookie) | Low | ✅ Selesai | Kalimat "Privasi." di bagian paling bawah footer, plus link ke halaman resmi Google tentang cara Google memakai data. Teksnya bisa diubah di `privacy` pada `productData.js`. |
-| — | Commit, push, & Pull Request | — | 🟡 Menunggu kamu | Belum dilakukan. Menunggu persetujuan. |
+| — | Commit & push | — | ✅ Selesai | Di-push ke `origin/update/perbaikan-audit` (commit `5831899`). |
+| — | Pull Request ke `main` | — | 🟡 Menunggu kamu | Belum dibuat. Buat lewat https://github.com/prakosobay/wp-landing-page/pull/new/update/perbaikan-audit atau minta developer membuatkannya. |
 | — | Deploy ke website live | — | ⏳ Setelah PR di-merge | Otomatis lewat GitHub Actions saat `main` diperbarui. |
 
 ---
@@ -106,8 +107,8 @@ Domain temanwedding.com baru didaftarkan pada 30 November 2026, dan belum ada we
 
 ## 5. Langkah berikutnya (urutan disarankan)
 
-1. Cek poin-poin di bagian 4, lalu setujui **commit, push, dan PR** branch `update/perbaikan-audit`.
-2. Merge PR ke `main`, lalu website otomatis ter-deploy.
+1. Cek poin-poin di bagian 4 dan tampilan lewat `npm run dev` (font, baris kecil di atas H1, catatan privasi di footer).
+2. Buat **Pull Request** branch `update/perbaikan-audit` ke `main`, lalu merge. Website otomatis ter-deploy.
 3. Daftarkan **Google Search Console** (task 1), kirim sitemap, dan minta indexing.
 4. Sambungkan **GA4 di GTM** lalu **Publish** (task 7). Prioritaskan event `klik_pesan`.
 5. Pasang link `https://temanwedding.com` di bio Instagram @temanwedding.co.
@@ -137,7 +138,7 @@ Domain temanwedding.com baru didaftarkan pada 30 November 2026, dan belum ada we
 |---|---|
 | `index.html` | Kode Google Tag Manager |
 | `src/main.jsx` | Font versi ringan, aktivasi pencatatan klik |
-| `src/data/productData.js` | Info cara pesan & bayar, FAQ baru, pengaturan pop-up, gaya "kamu", nama "Esensial", title tag berisi kata kunci |
+| `src/data/productData.js` | Info cara pesan & bayar, FAQ baru, pengaturan pop-up, gaya "kamu", nama "Esensial", title tag berisi kata kunci, teks catatan privasi |
 | `vite.config.js` | Data terstruktur `WebSite` (nama situs untuk Google) |
 | `src/components/Hero.jsx` | Hero statis tanpa carousel, H1 berisi kata kunci |
 | `src/components/Promo.jsx` | Perbaikan promo bar di HP, ukuran teks |
