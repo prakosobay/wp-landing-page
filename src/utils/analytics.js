@@ -1,5 +1,5 @@
 /**
- * Event untuk Google Tag Manager (GTM-TVPP9KTB, dipasang di index.html).
+ * Event untuk Google Tag Manager (GTM-WRFMH3XR, dipasang di index.html).
  *
  * Situs hanya mengirim event ke `dataLayer`; GTM yang memutuskan event mana
  * diteruskan ke GA4. Daftar event (pakai nama ini saat membuat trigger

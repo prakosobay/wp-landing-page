@@ -13,7 +13,7 @@ Pop-up ajakan beli (promo launching) muncul sekali per sesi: di desktop saat kur
 
 Info cara pesan dan pembayaran (metode bayar, kanal dan waktu pengiriman link) diatur di `order` dan `orderSteps` pada `productData.js`. Panduan mendaftarkan situs ke Google Search Console ada di [`docs/panduan-google-search-console.md`](docs/panduan-google-search-console.md).
 
-Google Tag Manager (`GTM-TVPP9KTB`) dipasang di `index.html`. Situs mengirim event `klik_pesan`, `klik_whatsapp`, `buka_upgrade`, dan `popup_promo` ke `dataLayer` (lihat `src/utils/analytics.js`). Cara menyambungkannya ke GA4 ada di [`docs/panduan-gtm-ga4.md`](docs/panduan-gtm-ga4.md).
+Google Tag Manager (`GTM-WRFMH3XR`) dipasang di `index.html`. Situs mengirim event `klik_pesan`, `klik_whatsapp`, `buka_upgrade`, dan `popup_promo` ke `dataLayer` (lihat `src/utils/analytics.js`). Cara menyambungkannya ke GA4 ada di [`docs/panduan-gtm-ga4.md`](docs/panduan-gtm-ga4.md).
 
 Dibangun dengan React, Vite, dan Tailwind CSS v3, siap di-deploy sebagai situs statis di GitHub Pages.
 

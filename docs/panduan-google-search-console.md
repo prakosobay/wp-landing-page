@@ -79,9 +79,19 @@ Langkah ini membuktikan ke Google bahwa kamu pemilik domainnya.
 Sitemap adalah "daftar isi" website untuk Google.
 
 1. Di menu kiri Search Console, klik **Sitemap**.
-2. Pada kolom "Tambahkan sitemap baru", ketik: `sitemap.xml`
+2. Pada kolom "Tambahkan sitemap baru", ketik **alamat lengkap**:
+   `https://temanwedding.com/sitemap.xml`
 3. Klik **Kirim**.
 4. Status akan menjadi **Berhasil** (kadang butuh beberapa jam atau hari).
+
+> Jangan hanya mengetik `sitemap.xml`. Karena properti kita bertipe **Domain**,
+> Search Console tidak tahu `sitemap.xml` itu milik alamat yang mana, sehingga
+> muncul error "Alamat peta situs tidak valid". Tulis alamat lengkap dengan
+> `https://`. Pastikan tidak ada spasi di awal atau akhir.
+
+Jika masih error, buka `https://temanwedding.com/sitemap.xml` di browser. Harus
+tampil teks XML, bukan halaman "404". Jika sudah tampil tetapi tetap ditolak,
+tunggu beberapa menit lalu coba kirim lagi.
 
 ---
 
