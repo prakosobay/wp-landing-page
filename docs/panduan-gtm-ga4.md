@@ -1,6 +1,6 @@
 # Panduan: Menyambungkan Google Tag Manager ke Google Analytics 4
 
-Website temanwedding.com sudah memasang **Google Tag Manager** (GTM) dengan ID `GTM-TVPP9KTB`.
+Website temanwedding.com sudah memasang **Google Tag Manager** (GTM) dengan ID `GTM-WRFMH3XR`.
 
 GTM ibarat "kotak sambungan": website hanya memasang GTM sekali, lalu semua pengaturan analytics dilakukan dari dashboard GTM, **tanpa mengubah kode website lagi**.
 
@@ -34,7 +34,7 @@ Supaya data ini bisa dilihat, GTM perlu disambungkan ke **Google Analytics 4** (
 
 ## Langkah 2: Pasang tag GA4 di GTM (menghitung kunjungan)
 
-1. Buka **https://tagmanager.google.com**, lalu pilih container `GTM-TVPP9KTB`.
+1. Buka **https://tagmanager.google.com**, lalu pilih container `GTM-WRFMH3XR`.
 2. Klik **Tags** → **New**.
 3. Klik **Tag Configuration** → pilih **Google Tag**.
 4. Isi **Tag ID** dengan Measurement ID dari Langkah 1 (`G-...`).
